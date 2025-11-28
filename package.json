@@ -1,5 +1,5 @@
 {
-  "name": "@activecampaign/postmark-mcp",
+  "name": "@iflow-mcp/postmark-mcp",
   "version": "1.0.0",
   "description": "Official Postmark MCP server for sending emails via Claude and AI assistants",
   "keywords": ["postmark", "activecampaign", "email", "mcp", "model-context-protocol", "claude", "cursor", "ai"],

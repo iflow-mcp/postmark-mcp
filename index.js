@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /**
  * @file Postmark MCP Server
  * @description Official Postmark MCP server for sending emails via Claude and AI assistants
@@ -16,6 +17,7 @@ import postmark from "postmark";
 const serverToken = process.env.POSTMARK_SERVER_TOKEN;
 const defaultSender = process.env.DEFAULT_SENDER_EMAIL;
 const defaultMessageStream = process.env.DEFAULT_MESSAGE_STREAM;
+const testMode = process.env.TEST_MODE === 'true';
 
 // Initialize Postmark client and MCP server
 async function initializeServices() {
@@ -41,8 +43,10 @@ async function initializeServices() {
 
     const client = new postmark.ServerClient(serverToken);
     
-    // Verify Postmark client by making a test API call
-    await client.getServer();
+    // Verify Postmark client by making a test API call (skip in test mode)
+    if (!testMode) {
+      await client.getServer();
+    }
 
     const mcpServer = new McpServer({
       name: "postmark-mcp",
